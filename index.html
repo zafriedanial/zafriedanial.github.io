@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Muhammad Zafrie Danial | Cybersecurity Portfolio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            canvas: '#070D19',
+            surface: '#0D1526',
+            panel: '#09101E',
+          }
+        }
+      }
+    };
+  </script>
+<style>
+    body {
+      background-color: #070D19;
+      color: #E2E8F0;
+    }
+    .nav-link.active {
+      color: #38BDF8;
+    }
+
+    /* Subtle Hero Cyber Grid Background */
+    .cyber-grid {
+      background-image:
+        linear-gradient(to right, rgba(56, 189, 248, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(56, 189, 248, 0.04) 1px, transparent 1px);
+      background-size: 40px 40px;
+      mask-image: radial-gradient(ellipse at center, black 45%, transparent 85%);
+      -webkit-mask-image: radial-gradient(ellipse at center, black 45%, transparent 85%);
+    }
+
+    /* Solid Blue Terminal Block Cursor */
+    @keyframes blinkCursor {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+    .typing-cursor {
+      display: inline-block;
+      width: 11px;
+      height: 1.15em;
+      background-color: #3B82F6;
+      vertical-align: -0.18em;
+      margin-left: 5px;
+      animation: blinkCursor 0.9s steps(1) infinite;
+    }
+
+    /* Grad-CAM++ Heatmap Pulse & YuNet Laser Scan */
+    @keyframes pulseGlow {
+      0%, 100% { opacity: 0.82; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.05); }
+    }
+    .heatmap-pulse {
+      animation: pulseGlow 3.2s ease-in-out infinite;
+      transform-origin: center;
+    }
+
+    @keyframes laserSweep {
+      0%, 100% { transform: translateY(0px); opacity: 0.35; }
+      50% { transform: translateY(128px); opacity: 0.95; }
+    }
+    .yunet-scanline {
+      animation: laserSweep 3.6s ease-in-out infinite;
+    }
+
+    /* Scroll Reveal Choreography */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+                  transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Card Hover Elevation & Glow */
+    .rounded-2xl {
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .rounded-2xl:hover {
+      transform: translateY(-3px);
+      border-color: rgba(56, 189, 248, 0.35);
+      box-shadow: 0 12px 30px -12px rgba(56, 189, 248, 0.14);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-sky-500/30 selection:text-sky-200">
+
+  <!-- Sticky Navigation -->
+  <header class="sticky top-0 z-50 border-b border-slate-800/80 bg-[#070D19]/90 backdrop-blur-md">
+    <div id="scroll-progress" class="h-[2px] w-0 bg-gradient-to-r from-blue-500 via-sky-400 to-emerald-400 transition-[width] duration-75"></div>
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
+      <a href="#top" class="font-mono text-xl font-bold tracking-tight text-white">
+        <span class="text-sky-400">&lt;</span>ZD<span class="text-sky-400">/&gt;</span>
+      </a>
+
+<!-- Desktop Menu -->
+      <nav class="hidden items-center gap-8 text-sm font-medium text-slate-300 md:flex">
+        <a href="#about" class="nav-link transition hover:text-sky-400">About</a>
+        <a href="#skills" class="nav-link transition hover:text-sky-400">Skills</a>
+        <a href="#experience" class="nav-link transition hover:text-sky-400">Experience</a>
+        <a href="#projects" class="nav-link transition hover:text-sky-400">Projects</a>
+        <a href="#contact" class="nav-link transition hover:text-sky-400">Contact</a>
+      </nav>
+
+      <div class="hidden md:block">
+        <a href="./Zafrie_Danial_Resume_ATS2.pdf" target="_blank" rel="noopener"
+           class="inline-flex items-center gap-2 rounded-lg border border-slate-700 bg-slate-800/70 px-4 py-2 text-xs font-semibold text-slate-100 transition hover:border-sky-500/60 hover:text-sky-300">
+          <span>Resume</span>
+          <svg class="h-3.5 w-3.5 text-sky-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
+          </svg>
+        </a>
+      </div>
+
+      <!-- Mobile Hamburger Button -->
+      <button id="menu-btn" aria-label="Toggle Menu" class="rounded-lg border border-slate-800 p-2 text-slate-300 hover:bg-slate-800 md:hidden">
+        <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Dropdown -->
+    <div id="mobile-menu" class="hidden border-t border-slate-800 bg-[#0A1120] px-4 py-4 md:hidden">
+      <div class="flex flex-col space-y-3 text-sm font-medium text-slate-300">
+        <a href="#about" class="mobile-link hover:text-sky-400">About</a>
+        <a href="#skills" class="mobile-link hover:text-sky-400">Skills</a>
+        <a href="#experience" class="mobile-link hover:text-sky-400">Experience</a>
+        <a href="#projects" class="mobile-link text-sky-400">Projects</a>
+        <a href="#contact" class="mobile-link hover:text-sky-400">Contact</a>
+        <a href="./Zafrie_Danial_Resume_ATS2.pdf" target="_blank" rel="noopener"
+           class="mt-2 inline-flex w-fit items-center gap-2 rounded-lg border border-slate-700 bg-slate-800 px-4 py-2 text-xs font-semibold text-white">
+          Resume
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+
+<!-- Hero Section -->
+    <section class="relative overflow-hidden py-16 sm:py-24">
+      <!-- Ambient Cyber Grid -->
+      <div class="cyber-grid pointer-events-none absolute inset-0 -z-10"></div>
+
+      <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
+        <!-- Left Column (7 cols) -->
+        <div class="lg:col-span-7">
+          <div class="inline-flex items-center gap-2 rounded-full border border-sky-500/30 bg-sky-500/10 px-3.5 py-1 text-xs font-medium text-sky-300">
+            <span class="h-2 w-2 rounded-full bg-emerald-400"></span>
+            Open to Cybersecurity, SOC Operations &amp; Penetration Testing Roles
+          </div>
+
+          <h1 class="mt-6 text-3xl font-extrabold tracking-tight text-white sm:text-5xl">
+            Muhammad Zafrie Danial bin Zamani
+          </h1>
+
+          <p class="mt-3 font-mono text-sm font-medium text-slate-300 sm:text-base">
+            Bachelor of Computer Science (Cybersecurity) (Hons.) &bull; UNITEN
+          </p>
+
+          <!-- Terminal Typewriter Line -->
+          <div class="mt-2 flex min-h-[1.75rem] items-center font-mono text-sm font-semibold text-sky-400 sm:text-base">
+            <span class="mr-2 text-slate-500">&gt;_</span>
+            <span id="typewriter-text">Cybersecurity &amp; Defense Specialist</span>
+            <span class="typing-cursor" aria-hidden="true"></span>
+          </div>
+
+<p class="mt-5 max-w-2xl text-base leading-relaxed text-slate-300">
+  Cybersecurity graduate from UNITEN (CCNAv7 Merit). I build access-controlled Laravel applications,
+  configure segmented enterprise networks, and research Explainable AI for deepfake forensics.
+</p>
+
+          <div class="mt-8 flex flex-wrap items-center gap-3.5">
+            <a href="#projects"
+               class="inline-flex items-center gap-2 rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-500">
+              <span>Explore Projects</span>
+              <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+              </svg>
+            </a>
+            <a href="./Zafrie_Danial_Resume_ATS2.pdf" target="_blank" rel="noopener"
+               class="inline-flex items-center gap-2 rounded-lg border border-slate-700 bg-slate-800/70 px-5 py-2.5 text-sm font-semibold text-slate-200 transition hover:border-sky-500/50 hover:text-white">
+              <span>Download Resume</span>
+              <svg class="h-4 w-4 text-sky-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />
+              </svg>
+            </a>
+            <a href="https://github.com/zafriedanial" target="_blank" rel="noopener"
+               class="rounded-lg border border-slate-800 bg-surface px-4 py-2.5 text-sm font-medium text-slate-300 transition hover:border-slate-700 hover:text-white">
+              GitHub &nearr;
+            </a>
+          </div>
+        </div>
+
+<!-- Right Column: Portrait Card (5 cols) -->
+        <div class="lg:col-span-5">
+          <div class="overflow-hidden rounded-2xl border border-slate-800 bg-surface p-3">
+            <div class="relative aspect-[4/5] w-full overflow-hidden rounded-xl bg-panel">
+              <img
+                src="assets/images/IMG_5076.jpg"
+                alt="Muhammad Zafrie Danial presenting his Deepfake Detection FYP at UNITEN"
+                class="h-full w-full object-cover object-[64%_15%]"
+              />
+              <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#070D19]/85 via-transparent to-transparent"></div>
+              <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between rounded-lg border border-slate-700/70 bg-[#070D19]/85 px-3.5 py-2.5 backdrop-blur-md">
+                <div>
+                  <p class="text-xs font-semibold text-white">FYP Showcase &bull; UNITEN CCI</p>
+                  <p class="font-mono text-[11px] text-slate-400">Grad-CAM Explainable AI</p>
+                </div>
+                <span class="rounded border border-sky-500/30 bg-sky-500/10 px-2 py-0.5 font-mono text-[11px] font-medium text-sky-300">
+                  Putrajaya, MY
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+<!-- About, Education & Credentials -->
+    <section id="about" class="scroll-mt-20 border-t border-slate-800/70 py-16">
+      <h2 class="text-2xl font-bold tracking-tight text-white sm:text-3xl">
+        About, Education &amp; Credentials
+      </h2>
+
+      <!-- Top Grid: Academic Background (Left) + Certification & Languages (Right) -->
+      <div class="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-12">
+        <!-- Left Card: Academic Background -->
+        <div class="rounded-2xl border border-slate-800 bg-surface p-6 sm:p-7 lg:col-span-7">
+          <h3 class="text-base font-bold text-white sm:text-lg">Academic Background</h3>
+
+          <!-- Vertical Timeline -->
+          <div class="relative mt-6 space-y-7 pl-7">
+            <div class="absolute bottom-2 left-[5px] top-2 w-px bg-slate-800"></div>
+
+            <!-- Bachelor -->
+            <div class="relative">
+              <span class="absolute -left-7 top-1.5 h-3 w-3 rounded-full bg-sky-400 ring-4 ring-sky-400/15"></span>
+              <p class="text-sm font-bold text-white sm:text-base">
+                Bachelor of Computer Science (Cybersecurity) (Hons.)
+              </p>
+              <span class="mt-2 inline-block rounded-md border border-sky-500/30 bg-sky-500/10 px-2.5 py-0.5 font-mono text-xs font-medium text-sky-400">
+                2025 - Present
+              </span>
+              <p class="mt-2 text-xs text-slate-400 sm:text-sm">
+                Universiti Tenaga Nasional (UNITEN)
+              </p>
+            </div>
+
+            <!-- Diploma -->
+            <div class="relative">
+              <span class="absolute -left-7 top-1.5 h-3 w-3 rounded-full bg-blue-500 ring-4 ring-blue-500/15"></span>
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <p class="text-sm font-bold text-white sm:text-base">
+                  Diploma in Computer Science
+                </p>
+                <span class="rounded-md border border-slate-700/80 bg-slate-800/80 px-2.5 py-0.5 font-mono text-xs text-slate-300">
+                  2022 - 2025
+                </span>
+              </div>
+              <p class="mt-1.5 text-xs text-slate-400 sm:text-sm">
+                Universiti Tenaga Nasional (UNITEN)
+              </p>
+            </div>
+
+            <!-- SPM -->
+            <div class="relative">
+              <span class="absolute -left-7 top-1.5 h-3 w-3 rounded-full bg-slate-500 ring-4 ring-slate-500/15"></span>
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <p class="text-sm font-bold text-white sm:text-base">
+                  Sijil Pelajaran Malaysia (SPM)
+                </p>
+                <span class="rounded-md border border-slate-700/80 bg-slate-800/80 px-2.5 py-0.5 font-mono text-xs text-slate-300">
+                  2020 - 2022
+                </span>
+              </div>
+              <p class="mt-1.5 text-xs text-slate-400 sm:text-sm">
+                SMK Ibrahim
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Stacked Certification & Languages Cards -->
+        <div class="flex flex-col justify-between gap-6 lg:col-span-5">
+          <!-- Certification Card -->
+          <div class="rounded-2xl border border-slate-800 bg-surface p-6">
+            <h3 class="text-base font-bold text-white sm:text-lg">Certification</h3>
+
+            <div class="mt-4 rounded-xl border border-slate-800 bg-panel p-4 sm:p-5">
+              <p class="text-sm font-bold text-white sm:text-base">
+                CCNAv7: Introduction to Networks
+              </p>
+              <span class="mt-2.5 inline-flex items-center gap-1.5 rounded-md border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1 font-mono text-xs font-medium text-emerald-400">
+                &#9733; Passed with Merit
+              </span>
+            </div>
+          </div>
+
+          <!-- Languages Card -->
+          <div class="rounded-2xl border border-slate-800 bg-surface p-6">
+            <h3 class="text-base font-bold text-white sm:text-lg">Languages</h3>
+
+            <div class="mt-4 grid grid-cols-2 gap-3">
+              <div class="rounded-xl border border-slate-800 bg-panel p-3.5 sm:p-4">
+                <p class="text-xs font-bold text-white sm:text-sm">Bahasa Melayu</p>
+                <p class="mt-1 font-mono text-[11px] text-slate-400 sm:text-xs">Native / Fluent</p>
+              </div>
+              <div class="rounded-xl border border-slate-800 bg-panel p-3.5 sm:p-4">
+                <p class="text-xs font-bold text-white sm:text-sm">English</p>
+                <p class="mt-1 font-mono text-[11px] text-slate-400 sm:text-xs">Professional</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Full-Width Card: Relevant Coursework -->
+      <div class="mt-6 rounded-2xl border border-slate-800 bg-surface p-6 sm:p-7">
+        <div class="flex flex-col justify-between gap-2 sm:flex-row sm:items-center">
+          <h3 class="text-base font-bold text-white sm:text-lg">Relevant Coursework</h3>
+          <p class="font-mono text-xs text-slate-400">
+            UNITEN Computer Science &amp; Cybersecurity Curriculum
+          </p>
+        </div>
+
+        <div class="mt-5 grid grid-cols-1 gap-4 md:grid-cols-3">
+          <div class="rounded-xl border border-slate-800 bg-panel p-5">
+            <h4 class="font-mono text-xs font-semibold uppercase tracking-wider text-sky-400">
+              CYBERSECURITY &amp; DEFENSE
+            </h4>
+            <ul class="mt-3.5 space-y-2 text-xs text-slate-300 sm:text-sm">
+              <li class="flex items-start gap-2"><span class="font-mono text-sky-400">&rsaquo;</span><span>Ethical Hacking</span></li>
+              <li class="flex items-start gap-2"><span class="font-mono text-sky-400">&rsaquo;</span><span>Cryptography</span></li>
+              <li class="flex items-start gap-2"><span class="font-mono text-sky-400">&rsaquo;</span><span>Network Security</span></li>
+              <li class="flex items-start gap-2"><span class="font-mono text-sky-400">&rsaquo;</span><span>Critical Infrastructure Security</span></li>
+              <li class="flex items-start gap-2"><span class="font-mono text-sky-400">&rsaquo;</span><span>Information Security Management</span></li>
+            </ul>
+          </div>
+
+          <div class="rounded-xl border border-slate-800 bg-panel p-5">
+            <h4 class="font-mono text-xs font-semibold uppercase tracking-wider text-sky-400">
+              SOFTWARE ENGINEERING
+            </h4>
+            <ul class="mt-3.5 space-y-2 text-xs text-slate-300 sm:text-sm">
+              <li class="flex items-start gap-2"><span class="font-mono text-sky-400">&rsaquo;</span><span>Data Structures &amp; Algorithms</span></li>
+              <li class="flex items-start gap-2"><span class="font-mono text-sky-400">&rsaquo;</span><span>Object-Oriented Programming (Java, C++)</span></li>
+              <li class="flex items-start gap-2"><span class="font-mono text-sky-400">&rsaquo;</span><span>Web Programming</span></li>
+              <li class="flex items-start gap-2"><span class="font-mono text-sky-400">&rsaquo;</span><span>Software Engineering Principles</span></li>
+            </ul>
+          </div>
+
+          <div class="rounded-xl border border-slate-800 bg-panel p-5">
+            <h4 class="font-mono text-xs font-semibold uppercase tracking-wider text-sky-400">
+              INFRASTRUCTURE &amp; SYSTEMS
+            </h4>
+            <ul class="mt-3.5 space-y-2 text-xs text-slate-300 sm:text-sm">
+              <li class="flex items-start gap-2"><span class="font-mono text-sky-400">&rsaquo;</span><span>System Administration (Linux, VMware)</span></li>
+              <li class="flex items-start gap-2"><span class="font-mono text-sky-400">&rsaquo;</span><span>Operating Systems Concepts</span></li>
+              <li class="flex items-start gap-2"><span class="font-mono text-sky-400">&rsaquo;</span><span>Data Communication &amp; Networks (CCNA)</span></li>
+              <li class="flex items-start gap-2"><span class="font-mono text-sky-400">&rsaquo;</span><span>Database Systems</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+<!-- Technical Skills & Core Stack -->
+    <section id="skills" class="scroll-mt-20 border-t border-slate-800/70 py-16">
+      <h2 class="text-2xl font-bold tracking-tight text-white sm:text-3xl">
+        Technical Skills &amp; Core Stack
+      </h2>
+
+      <div class="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <!-- Security & Systems -->
+        <div class="rounded-2xl border border-slate-800 bg-surface p-6">
+          <h3 class="text-base font-bold text-white sm:text-lg">Security &amp; Systems</h3>
+          <div class="mt-4 flex flex-wrap gap-2">
+            <span class="rounded-lg border border-slate-800 bg-panel px-3 py-1.5 font-mono text-xs text-slate-200">Kali Linux</span>
+            <span class="rounded-lg border border-slate-800 bg-panel px-3 py-1.5 font-mono text-xs text-slate-200">Vulnerability Assessment</span>
+            <span class="rounded-lg border border-slate-800 bg-panel px-3 py-1.5 font-mono text-xs text-slate-200">Penetration Testing</span>
+            <span class="rounded-lg border border-slate-800 bg-panel px-3 py-1.5 font-mono text-xs text-slate-200">System Administration</span>
+            <span class="rounded-lg border border-slate-800 bg-panel px-3 py-1.5 font-mono text-xs text-slate-200">Network Segmentation (VLANs)</span>
+          </div>
+        </div>
+
+        <!-- Frameworks & Libraries -->
+        <div class="rounded-2xl border border-slate-800 bg-surface p-6">
+          <h3 class="text-base font-bold text-white sm:text-lg">Frameworks &amp; Libraries</h3>
+          <div class="mt-4 flex flex-wrap gap-2">
+            <span class="rounded-lg border border-slate-800 bg-panel px-3 py-1.5 font-mono text-xs text-slate-200">Laravel</span>
+            <span class="rounded-lg border border-slate-800 bg-panel px-3 py-1.5 font-mono text-xs text-slate-200">Vue.js</span>
+            <span class="rounded-lg border border-slate-800 bg-panel px-3 py-1.5 font-mono text-xs text-slate-200">Inertia.js</span>
+            <span class="rounded-lg border border-slate-800 bg-panel px-3 py-1.5 font-mono text-xs text-slate-200">Pinia</span>
+            <span class="rounded-lg border border-slate-800 bg-panel px-3 py-1.5 font-mono text-xs text-slate-200">Laravel Sanctum</span>
+            <span class="rounded-lg border border-slate-800 bg-panel px-3 py-1.5 font-mono text-xs text-slate-200">PyTorch</span>
+          </div>
+        </div>
+
+        <!-- Programming Languages -->
+        <div class="rounded-2xl border border-slate-800 bg-surface p-6 sm:col-span-2 lg:col-span-1">
+          <h3 class="text-base font-bold text-white sm:text-lg">Programming Languages</h3>
+          <div class="mt-4 flex flex-wrap gap-2">
+            <span class="rounded-lg border border-slate-800 bg-panel px-3 py-1.5 font-mono text-xs text-slate-200">C</span>
+            <span class="rounded-lg border border-slate-800 bg-panel px-3 py-1.5 font-mono text-xs text-slate-200">C++</span>
+            <span class="rounded-lg border border-slate-800 bg-panel px-3 py-1.5 font-mono text-xs text-slate-200">PHP</span>
+            <span class="rounded-lg border border-slate-800 bg-panel px-3 py-1.5 font-mono text-xs text-slate-200">Python</span>
+            <span class="rounded-lg border border-slate-800 bg-panel px-3 py-1.5 font-mono text-xs text-slate-200">JavaScript</span>
+            <span class="rounded-lg border border-slate-800 bg-panel px-3 py-1.5 font-mono text-xs text-slate-200">SQL</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+<!-- Work Experience -->
+    <section id="experience" class="scroll-mt-20 border-t border-slate-800/70 py-16">
+      <h2 class="text-2xl font-bold tracking-tight text-white sm:text-3xl">
+        Work Experience
+      </h2>
+
+      <div class="mt-8 rounded-2xl border border-slate-800 bg-surface p-6 sm:p-8">
+        <div class="flex flex-col justify-between gap-4 border-b border-slate-800/80 pb-5 sm:flex-row sm:items-center">
+          <div>
+            <h3 class="text-lg font-bold text-white sm:text-xl">IT Support Intern</h3>
+            <p class="mt-0.5 text-sm font-medium text-sky-400">DIC Resources Sdn. Bhd. &bull; MBSA HQ</p>
+          </div>
+
+          <span class="w-fit rounded-md border border-sky-500/30 bg-sky-500/10 px-3 py-1 font-mono text-xs font-medium text-sky-400">
+            Jul 2024 – Sep 2024
+          </span>
+        </div>
+
+        <ul class="mt-6 space-y-3 text-sm leading-relaxed text-slate-300">
+          <li class="flex items-start gap-2.5">
+            <span class="mt-1 text-sky-400">&#9656;</span>
+            <span>Configured and maintained Engenius network switches at MBSA HQ, ensuring stable and secure connectivity across the organizational network.</span>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <span class="mt-1 text-sky-400">&#9656;</span>
+            <span>Deployed and managed VLANs and IP addressing schemes to enforce network segmentation, improving traffic optimization and internal network security.</span>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <span class="mt-1 text-sky-400">&#9656;</span>
+            <span>Conducted preventive maintenance for wireless access points (APs) and CCTV systems, supporting continuous physical security monitoring and network availability.</span>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <span class="mt-1 text-sky-400">&#9656;</span>
+            <span>Performed fibre optic splicing and hardware deployment to enhance physical infrastructure reliability and connectivity.</span>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <span class="mt-1 text-sky-400">&#9656;</span>
+            <span>Provided troubleshooting and support for network performance enhancements, minimizing downtime and ensuring seamless daily operations.</span>
+          </li>
+        </ul>
+
+        <div class="mt-6 flex flex-wrap gap-2 border-t border-slate-800/80 pt-5">
+          <span class="rounded-md border border-slate-700/80 bg-slate-800/80 px-3 py-1 font-mono text-xs text-slate-300">Engenius Switches</span>
+          <span class="rounded-md border border-slate-700/80 bg-slate-800/80 px-3 py-1 font-mono text-xs text-slate-300">VLAN Segmentation</span>
+          <span class="rounded-md border border-slate-700/80 bg-slate-800/80 px-3 py-1 font-mono text-xs text-slate-300">IP Addressing</span>
+          <span class="rounded-md border border-slate-700/80 bg-slate-800/80 px-3 py-1 font-mono text-xs text-slate-300">Fibre Optic Splicing</span>
+          <span class="rounded-md border border-slate-700/80 bg-slate-800/80 px-3 py-1 font-mono text-xs text-slate-300">Wireless APs &amp; CCTV</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Projects -->
+    <section id="projects" class="scroll-mt-20 border-t border-slate-800/70 py-14">
+      <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+        <h2 class="text-xl font-bold tracking-tight text-white sm:text-2xl">Featured Projects</h2>
+        <div class="flex flex-wrap gap-2" id="filter-buttons">
+          <button data-filter="all" class="filter-btn rounded-lg bg-blue-600 px-3 py-1.5 text-xs font-semibold text-white">All</button>
+          <button data-filter="ai" class="filter-btn rounded-lg border border-slate-800 bg-surface px-3 py-1.5 text-xs font-medium text-slate-300 hover:border-slate-700">AI &amp; Forensics</button>
+          <button data-filter="security" class="filter-btn rounded-lg border border-slate-800 bg-surface px-3 py-1.5 text-xs font-medium text-slate-300 hover:border-slate-700">Cybersecurity</button>
+          <button data-filter="web" class="filter-btn rounded-lg border border-slate-800 bg-surface px-3 py-1.5 text-xs font-medium text-slate-300 hover:border-slate-700">Full-Stack Web</button>
+          <button data-filter="cpp" class="filter-btn rounded-lg border border-slate-800 bg-surface px-3 py-1.5 text-xs font-medium text-slate-300 hover:border-slate-700">C++</button>
+        </div>
+      </div>
+
+      <div class="mt-8 space-y-6">
+        <!-- Lead FYP Card (Matches Your Screenshot Visual) -->
+        <article data-category="ai security" class="project-card rounded-2xl border border-slate-800 bg-surface p-6 sm:p-8">
+          <div class="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
+            <!-- Left Details -->
+            <div class="lg:col-span-7">
+              <div class="flex flex-wrap items-center gap-2.5">
+                <span class="inline-flex items-center gap-1.5 rounded-full border border-amber-500/30 bg-amber-500/10 px-3 py-1 text-xs font-semibold text-amber-400">
+                  &#9733; Final Year Project
+                </span>
+                <span class="rounded-full border border-sky-500/30 bg-sky-500/10 px-3 py-1 text-xs font-medium text-sky-300">
+                  AI &amp; Forensics
+                </span>
+              </div>
+
+              <h3 class="mt-4 text-2xl font-extrabold uppercase tracking-tight text-white sm:text-3xl">
+                Deepfake Detection Using Grad-CAM Explainable AI
+              </h3>
+
+              <ul class="mt-5 space-y-2.5 text-sm leading-relaxed text-slate-300">
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-1 text-sky-400">&#9656;</span>
+                  <span>Explainable AI (XAI) forensic web platform developed in Python, PyTorch, and Laravel to detect manipulated facial media and visualize spatial model attention.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-1 text-sky-400">&#9656;</span>
+                  <span>Integrates YuNet face detection and Grad-CAM / Grad-CAM++ spatial attention heatmaps across upper, mid, and lower facial zones.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-1 text-sky-400">&#9656;</span>
+                  <span>Benchmarked Xception, EfficientNet-B0, ResNet-50, and MesoNet architectures on FaceForensics++ across accuracy, precision, recall, F1-score, ROC-AUC, and inference time.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-1 text-sky-400">&#9656;</span>
+                  <span>Generates downloadable chain-of-custody PDF forensic reports with classification verdicts and confidence scores.</span>
+                </li>
+              </ul>
+
+              <div class="mt-6 flex flex-wrap gap-2">
+                <span class="rounded-md border border-slate-700/80 bg-slate-800/80 px-3 py-1 font-mono text-xs text-slate-300">Python</span>
+                <span class="rounded-md border border-slate-700/80 bg-slate-800/80 px-3 py-1 font-mono text-xs text-slate-300">PyTorch</span>
+                <span class="rounded-md border border-slate-700/80 bg-slate-800/80 px-3 py-1 font-mono text-xs text-slate-300">Laravel</span>
+                <span class="rounded-md border border-slate-700/80 bg-slate-800/80 px-3 py-1 font-mono text-xs text-slate-300">Grad-CAM / Grad-CAM++</span>
+                <span class="rounded-md border border-slate-700/80 bg-slate-800/80 px-3 py-1 font-mono text-xs text-slate-300">YuNet</span>
+                <span class="rounded-md border border-slate-700/80 bg-slate-800/80 px-3 py-1 font-mono text-xs text-slate-300">FaceForensics++</span>
+              </div>
+
+              <div class="mt-7">
+                <a href="https://github.com/zafriedanial/deepfake-detection-gradcam-xai" target="_blank" rel="noopener"
+                   class="inline-flex items-center gap-2.5 rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-500">
+                  <svg class="h-4 w-4 fill-current" viewBox="0 0 24 24">
+                    <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+                  </svg>
+                  <span>View Repository on GitHub</span>
+                  <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+
+            <!-- Right Panel: XAI_FORENSIC_SCAN Schematic -->
+            <div class="lg:col-span-5">
+              <div class="rounded-xl border border-slate-800/90 bg-panel p-5 shadow-inner">
+                <div class="flex items-center justify-between">
+                  <span class="font-mono text-xs font-semibold tracking-wider text-sky-400">XAI_FORENSIC_SCAN</span>
+                  <span class="rounded border border-rose-500/30 bg-rose-500/15 px-2 py-0.5 font-mono text-[11px] font-semibold text-rose-400">
+                    GRAD-CAM++
+                  </span>
+                </div>
+
+                <!-- Facial Attention Heatmap SVG -->
+                <div class="my-6 flex justify-center">
+                  <svg class="h-48 w-48" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Grad-CAM++ facial zone heatmap visualization">
+                    <defs>
+                      <radialGradient id="ocularHeat" cx="50%" cy="50%" r="50%">
+                        <stop offset="0%" stop-color="#EF4444" stop-opacity="0.95" />
+                        <stop offset="45%" stop-color="#F97316" stop-opacity="0.65" />
+                        <stop offset="100%" stop-color="#F97316" stop-opacity="0" />
+                      </radialGradient>
+                      <radialGradient id="nasalHeat" cx="50%" cy="50%" r="50%">
+                        <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.85" />
+                        <stop offset="55%" stop-color="#0284C7" stop-opacity="0.35" />
+                        <stop offset="100%" stop-color="#0284C7" stop-opacity="0" />
+                      </radialGradient>
+                      <radialGradient id="oralHeat" cx="50%" cy="50%" r="50%">
+                        <stop offset="0%" stop-color="#FB923C" stop-opacity="0.9" />
+                        <stop offset="55%" stop-color="#EF4444" stop-opacity="0.45" />
+                        <stop offset="100%" stop-color="#EF4444" stop-opacity="0" />
+                      </radialGradient>
+                    </defs>
+
+                    <!-- YuNet Bounding Brackets -->
+                    <path d="M32 54V32H54" stroke="#38BDF8" stroke-width="2" stroke-linecap="round" />
+                    <path d="M146 32H168V54" stroke="#38BDF8" stroke-width="2" stroke-linecap="round" />
+                    <path d="M32 146V168H54" stroke="#38BDF8" stroke-width="2" stroke-linecap="round" />
+                    <path d="M146 168H168V146" stroke="#38BDF8" stroke-width="2" stroke-linecap="round" />
+
+                    <!-- Face Silhouette & Dashed Wireframe -->
+                    <ellipse cx="100" cy="100" rx="44" ry="56" fill="#131F38" stroke="#334155" stroke-width="1.2" stroke-dasharray="3 3" />
+                    <line x1="56" y1="88" x2="144" y2="88" stroke="#334155" stroke-width="1" stroke-dasharray="2 3" />
+                    <line x1="60" y1="115" x2="140" y2="115" stroke="#334155" stroke-width="1" stroke-dasharray="2 3" />
+
+                    <!-- Zone 01: Upper / Ocular Activation -->
+                    <g class="heatmap-pulse">
+                      <ellipse cx="81" cy="79" rx="18" ry="12" fill="url(#ocularHeat)" />
+                      <ellipse cx="119" cy="79" rx="18" ry="12" fill="url(#ocularHeat)" />
+                      <circle cx="81" cy="79" r="2" fill="#BAE6FD" />
+                      <circle cx="119" cy="79" r="2" fill="#BAE6FD" />
+                    </g>
+
+                    <!-- Zone 02: Mid / Nasal Activation -->
+                    <ellipse cx="100" cy="101" rx="14" ry="10" fill="url(#nasalHeat)" />
+                    <circle cx="100" cy="101" r="1.8" fill="#7DD3FC" />
+
+                    <!-- Zone 03: Lower / Oral Activation -->
+                    <g class="heatmap-pulse">
+                      <ellipse cx="100" cy="127" rx="22" ry="11" fill="url(#oralHeat)" />
+                      <path d="M87 126Q100 133 113 126" stroke="#FDBA74" stroke-width="1.5" stroke-linecap="round" />
+                    </g>
+                    <!-- Animated YuNet Forensic Scanline -->
+                    <line x1="36" y1="36" x2="164" y2="36"
+                          stroke="#38BDF8" stroke-width="1.5" stroke-dasharray="4 2"
+                          class="yunet-scanline" />
+                  </svg>
+                </div>
+
+                <!-- Zone Telemetry Table -->
+                <div class="space-y-2 border-t border-slate-800/80 pt-4 font-mono text-xs">
+                  <div class="flex items-center justify-between">
+                    <span class="text-slate-400">Zone 01 (Upper / Ocular)</span>
+                    <span class="font-semibold text-rose-400">High Activation</span>
+                  </div>
+                  <div class="flex items-center justify-between">
+                    <span class="text-slate-400">Zone 02 (Mid / Nasal)</span>
+                    <span class="font-semibold text-sky-400">Moderate</span>
+                  </div>
+                  <div class="flex items-center justify-between">
+                    <span class="text-slate-400">Zone 03 (Lower / Oral)</span>
+                    <span class="font-semibold text-amber-400">Elevated</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Secondary Projects Grid -->
+        <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
+          <!-- Secure Cloud Storage System -->
+          <article data-category="security web" class="project-card flex flex-col justify-between rounded-2xl border border-slate-800 bg-surface p-6">
+            <div>
+              <div class="flex items-center justify-between">
+                <span class="rounded-full border border-sky-500/30 bg-sky-500/10 px-3 py-1 text-xs font-medium text-sky-300">Cybersecurity &amp; Web</span>
+                <span class="font-mono text-xs text-slate-400">ISO/IEC 27001</span>
+              </div>
+              <h3 class="mt-4 text-lg font-bold text-white">Secure Cloud Storage System</h3>
+              <ul class="mt-3 space-y-2 text-xs leading-relaxed text-slate-300">
+                <li>&#9656; Developed in Laravel with ISO/IEC 27001 compliant authentication using Bcrypt, MFA, and automated session timeouts.</li>
+                <li>&#9656; Enforced NIST SP 800-53 standards with AES-256 encryption at rest and TLS in transit.</li>
+                <li>&#9656; Designed Role-Based Access Control (RBAC) mitigating OWASP Top 10 threats (IDOR &amp; BOLA) and secured APIs with CSRF protection.</li>
+              </ul>
+            </div>
+            <div class="mt-5 flex flex-wrap gap-2">
+              <span class="rounded border border-slate-700 bg-slate-800/80 px-2.5 py-1 font-mono text-[11px] text-slate-300">Laravel</span>
+              <span class="rounded border border-slate-700 bg-slate-800/80 px-2.5 py-1 font-mono text-[11px] text-slate-300">AES-256</span>
+              <span class="rounded border border-slate-700 bg-slate-800/80 px-2.5 py-1 font-mono text-[11px] text-slate-300">RBAC / MFA</span>
+              <span class="rounded border border-slate-700 bg-slate-800/80 px-2.5 py-1 font-mono text-[11px] text-slate-300">OWASP Top 10</span>
+            </div>
+          </article>
+
+          <!-- TechAssist System -->
+          <article data-category="web" class="project-card flex flex-col justify-between rounded-2xl border border-slate-800 bg-surface p-6">
+            <div>
+              <div class="flex items-center justify-between">
+                <span class="rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-xs font-medium text-emerald-300">Full-Stack Web</span>
+                <span class="font-mono text-xs text-slate-400">IT Operations</span>
+              </div>
+              <h3 class="mt-4 text-lg font-bold text-white">TechAssist System</h3>
+              <ul class="mt-3 space-y-2 text-xs leading-relaxed text-slate-300">
+                <li>&#9656; Built an IT Asset Issue Reporting and Management System using Laravel, Vue.js, Inertia.js, Laravel Sanctum, and Pinia.</li>
+                <li>&#9656; Implemented real-time device monitoring, ticket lifecycle management, role-based access, and EMA-based performance analytics.</li>
+              </ul>
+            </div>
+            <div class="mt-5 flex flex-wrap gap-2">
+              <span class="rounded border border-slate-700 bg-slate-800/80 px-2.5 py-1 font-mono text-[11px] text-slate-300">Laravel</span>
+              <span class="rounded border border-slate-700 bg-slate-800/80 px-2.5 py-1 font-mono text-[11px] text-slate-300">Vue.js</span>
+              <span class="rounded border border-slate-700 bg-slate-800/80 px-2.5 py-1 font-mono text-[11px] text-slate-300">Inertia.js</span>
+              <span class="rounded border border-slate-700 bg-slate-800/80 px-2.5 py-1 font-mono text-[11px] text-slate-300">Pinia</span>
+            </div>
+          </article>
+
+          <!-- Web Penetration Testing (CTF) -->
+          <article data-category="security" class="project-card flex flex-col justify-between rounded-2xl border border-slate-800 bg-surface p-6">
+            <div>
+              <div class="flex items-center justify-between">
+                <span class="rounded-full border border-rose-500/30 bg-rose-500/10 px-3 py-1 text-xs font-medium text-rose-300">Offensive Security</span>
+                <span class="font-mono text-xs text-amber-400">Top 10 Finish</span>
+              </div>
+              <h3 class="mt-4 text-lg font-bold text-white">Web Penetration Testing (CTF) &mdash; Team RedSuns</h3>
+              <ul class="mt-3 space-y-2 text-xs leading-relaxed text-slate-300">
+                <li>&#9656; Secured a Top 10 finish in a competitive Capture The Flag (CTF) cybersecurity challenge.</li>
+                <li>&#9656; Conducted web penetration testing and directory enumeration in Kali Linux using tools such as Gobuster to uncover hidden endpoints.</li>
+              </ul>
+            </div>
+            <div class="mt-5 flex flex-wrap gap-2">
+              <span class="rounded border border-slate-700 bg-slate-800/80 px-2.5 py-1 font-mono text-[11px] text-slate-300">Kali Linux</span>
+              <span class="rounded border border-slate-700 bg-slate-800/80 px-2.5 py-1 font-mono text-[11px] text-slate-300">Gobuster</span>
+              <span class="rounded border border-slate-700 bg-slate-800/80 px-2.5 py-1 font-mono text-[11px] text-slate-300">Web Pentesting</span>
+            </div>
+          </article>
+
+          <!-- Titan Fitness Tracker -->
+          <article data-category="cpp" class="project-card flex flex-col justify-between rounded-2xl border border-slate-800 bg-surface p-6">
+            <div>
+              <div class="flex items-center justify-between">
+                <span class="rounded-full border border-indigo-500/30 bg-indigo-500/10 px-3 py-1 text-xs font-medium text-indigo-300">Systems / C++</span>
+                <span class="font-mono text-xs text-slate-400">CLI Application</span>
+              </div>
+              <h3 class="mt-4 text-lg font-bold text-white">Titan Fitness Tracker</h3>
+              <ul class="mt-3 space-y-2 text-xs leading-relaxed text-slate-300">
+                <li>&#9656; Developed a C++ application in Visual Studio Code to compute personalized daily calorie intake targets for weight gain or loss.</li>
+                <li>&#9656; Processes age, current weight, target weight, height, and activity level multipliers with structured console output.</li>
+              </ul>
+            </div>
+            <div class="mt-5 flex flex-wrap gap-2">
+              <span class="rounded border border-slate-700 bg-slate-800/80 px-2.5 py-1 font-mono text-[11px] text-slate-300">C++</span>
+              <span class="rounded border border-slate-700 bg-slate-800/80 px-2.5 py-1 font-mono text-[11px] text-slate-300">VS Code</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+<!-- Contact & Reference -->
+    <section id="contact" class="scroll-mt-20 border-t border-slate-800/70 py-16">
+      <h2 class="text-2xl font-bold tracking-tight text-white sm:text-3xl">
+        Contact &amp; Reference
+      </h2>
+      <p class="mt-3 max-w-2xl text-sm leading-relaxed text-slate-400 sm:text-base">
+        Feel free to reach out for cybersecurity analyst, penetration testing, or full-stack software engineering opportunities.
+      </p>
+
+      <div class="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-12">
+        <!-- Left Column: 3 Direct Contact Cards -->
+        <div class="space-y-4 lg:col-span-6">
+          <!-- Email Address -->
+          <div class="flex items-center justify-between gap-4 rounded-2xl border border-slate-800 bg-surface p-4 sm:p-5">
+            <div class="flex items-center gap-4 min-w-0">
+              <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-sky-500/20 bg-sky-500/10 text-sky-400">
+                <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
+                </svg>
+              </div>
+              <div class="min-w-0">
+                <p class="text-xs text-slate-400">Email Address</p>
+                <p class="mt-0.5 truncate text-sm font-bold text-white sm:text-base">zafriedanial77@gmail.com</p>
+              </div>
+            </div>
+            <button onclick="copyText('zafriedanial77@gmail.com')"
+                    class="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-800/70 px-3.5 py-2 text-xs font-medium text-slate-200 transition hover:border-sky-500/50 hover:text-white">
+              <svg class="h-3.5 w-3.5 text-slate-400" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 17.25v3.375c0 .621-.504 1.125-1.125 1.125h-9.75a1.125 1.125 0 01-1.125-1.125V7.875c0-.621.504-1.125 1.125-1.125H6.75a9.06 9.06 0 011.5.124m7.5 10.376h3.375c.621 0 1.125-.504 1.125-1.125V11.25c0-4.46-3.243-8.161-7.5-8.876a9.06 9.06 0 00-1.5-.124H9.375c-.621 0-1.125.504-1.125 1.125v3.5m7.5 10.375H9.375a1.125 1.125 0 01-1.125-1.125v-9.25m12 6.625v-1.875a3.375 3.375 0 00-3.375-3.375h-1.5a1.125 1.125 0 01-1.125-1.125v-1.5a3.375 3.375 0 00-3.375-3.375H9.75" />
+              </svg>
+              <span>Copy</span>
+            </button>
+          </div>
+
+          <!-- Phone / WhatsApp -->
+          <div class="flex items-center justify-between gap-4 rounded-2xl border border-slate-800 bg-surface p-4 sm:p-5">
+            <div class="flex items-center gap-4 min-w-0">
+              <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-sky-500/20 bg-sky-500/10 text-sky-400">
+                <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z" />
+                </svg>
+              </div>
+              <div class="min-w-0">
+                <p class="text-xs text-slate-400">Phone / WhatsApp</p>
+                <p class="mt-0.5 truncate text-sm font-bold text-white sm:text-base">+60 17-587 2357</p>
+              </div>
+            </div>
+            <button onclick="copyText('+60 17-587 2357')"
+                    class="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-800/70 px-3.5 py-2 text-xs font-medium text-slate-200 transition hover:border-sky-500/50 hover:text-white">
+              <svg class="h-3.5 w-3.5 text-slate-400" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 17.25v3.375c0 .621-.504 1.125-1.125 1.125h-9.75a1.125 1.125 0 01-1.125-1.125V7.875c0-.621.504-1.125 1.125-1.125H6.75a9.06 9.06 0 011.5.124m7.5 10.376h3.375c.621 0 1.125-.504 1.125-1.125V11.25c0-4.46-3.243-8.161-7.5-8.876a9.06 9.06 0 00-1.5-.124H9.375c-.621 0-1.125.504-1.125 1.125v3.5m7.5 10.375H9.375a1.125 1.125 0 01-1.125-1.125v-9.25m12 6.625v-1.875a3.375 3.375 0 00-3.375-3.375h-1.5a1.125 1.125 0 01-1.125-1.125v-1.5a3.375 3.375 0 00-3.375-3.375H9.75" />
+              </svg>
+              <span>Copy</span>
+            </button>
+          </div>
+
+          <!-- GitHub Profile -->
+          <div class="flex items-center justify-between gap-4 rounded-2xl border border-slate-800 bg-surface p-4 sm:p-5">
+            <div class="flex items-center gap-4 min-w-0">
+              <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-slate-700 bg-slate-800/80 text-slate-200">
+                <svg class="h-5 w-5 fill-current" viewBox="0 0 24 24">
+                  <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+                </svg>
+              </div>
+              <div class="min-w-0">
+                <p class="text-xs text-slate-400">GitHub Profile</p>
+                <p class="mt-0.5 truncate text-sm font-bold text-white sm:text-base">github.com/zafriedanial</p>
+              </div>
+            </div>
+            <a href="https://github.com/zafriedanial" target="_blank" rel="noopener"
+               class="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-800/70 px-3.5 py-2 text-xs font-medium text-slate-200 transition hover:border-sky-500/50 hover:text-white">
+              <span>Open</span>
+              <svg class="h-3.5 w-3.5 text-slate-400" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Column: Faculty Advisor Card -->
+        <div class="lg:col-span-6">
+          <div class="flex h-full flex-col justify-between rounded-2xl border border-slate-800 bg-surface p-6">
+            <div>
+              <p class="font-mono text-[11px] font-semibold uppercase tracking-wider text-sky-400">
+                ACADEMIC REFERENCE
+              </p>
+              <h3 class="mt-1 text-base font-bold text-white sm:text-lg">Faculty Advisor</h3>
+            </div>
+
+            <div class="mt-5 rounded-xl border border-slate-800 bg-panel p-4 sm:p-5">
+              <p class="text-sm font-bold text-white sm:text-base">Sera Syarmila Binti Sameon</p>
+              <p class="mt-1 text-xs text-slate-400">Student Advisor, CCI UNITEN</p>
+              <div class="mt-4 flex items-center justify-between gap-3">
+                <span class="font-mono text-xs text-sky-400 sm:text-sm">Sera@uniten.edu.my</span>
+                <button onclick="copyText('Sera@uniten.edu.my')"
+                        class="shrink-0 rounded-lg border border-slate-700 bg-slate-800/80 px-3 py-1.5 text-xs font-medium text-slate-200 transition hover:border-sky-500/50 hover:text-white">
+                  Copy
+                </button>
+              </div>
+            </div>
+
+            <p class="mt-5 font-mono text-xs leading-relaxed text-slate-400">
+              College of Computing and Informatics (CCI),<br />
+              Universiti Tenaga Nasional
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="pointer-events-none fixed bottom-6 right-6 z-50 translate-y-4 rounded-lg border border-sky-500/40 bg-slate-900 px-4 py-2.5 font-mono text-xs text-sky-300 opacity-0 shadow-lg transition-all duration-300">
+    Copied to clipboard!
+  </div>
+
+  <footer class="border-t border-slate-800/80 py-8 text-center text-xs text-slate-500">
+    <p>&copy; 2026 Muhammad Zafrie Danial bin Zamani (<span class="font-mono text-sky-400">&lt;ZD/&gt;</span>). All rights reserved.</p>
+  </footer>
+
+  <script>
+    // Mobile Menu Toggle
+    const menuBtn = document.getElementById('menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    menuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+    document.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    // Project Category Filter
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const projectCards = document.querySelectorAll('.project-card');
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const filter = btn.dataset.filter;
+        filterButtons.forEach(b => {
+          b.classList.remove('bg-blue-600', 'text-white', 'font-semibold');
+          b.classList.add('border', 'border-slate-800', 'bg-surface', 'text-slate-300');
+        });
+        btn.classList.add('bg-blue-600', 'text-white', 'font-semibold');
+        btn.classList.remove('border', 'border-slate-800', 'bg-surface', 'text-slate-300');
+
+        projectCards.forEach(card => {
+          const cats = card.dataset.category.split(' ');
+          card.style.display = (filter === 'all' || cats.includes(filter)) ? '' : 'none';
+        });
+      });
+    });
+
+// Copy to Clipboard + Toast
+    function copyText(text) {
+      navigator.clipboard.writeText(text).then(() => {
+        const toast = document.getElementById('toast');
+        toast.textContent = `Copied: ${text}`;
+        toast.classList.remove('opacity-0', 'translate-y-4');
+        setTimeout(() => toast.classList.add('opacity-0', 'translate-y-4'), 2200);
+      });
+    }
+
+    // Active Nav Scroll-Spy  
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav-link');
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(sec => {
+        if (window.scrollY >= sec.offsetTop - 140) current = sec.getAttribute('id');
+      });
+      navLinks.forEach(link => {
+        link.classList.toggle('active', link.getAttribute('href') === `#${current}`);
+      });
+    });
+    // 1. Top Scroll-Progress Bar
+    const progressBar = document.getElementById('scroll-progress');
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      if (progressBar) progressBar.style.width = `${pct}%`;
+    }, { passive: true });
+
+    // 2. Hero Terminal Typewriter Effect
+    const roles = [
+      'Cybersecurity & Defense Specialist',
+      'SOC Operations & Network Security',
+      'Web Penetration Tester (CTF)',
+      'Explainable AI Forensic Researcher'
+    ];
+    const typeTarget = document.getElementById('typewriter-text');
+    let roleIdx = 0;
+    let charIdx = roles[0].length;
+    let isDeleting = true;
+
+    function runTypewriter() {
+      if (!typeTarget) return;
+      const currentPhrase = roles[roleIdx];
+
+      if (isDeleting) {
+        charIdx--;
+        typeTarget.textContent = currentPhrase.substring(0, charIdx);
+        if (charIdx === 0) {
+          isDeleting = false;
+          roleIdx = (roleIdx + 1) % roles.length;
+          setTimeout(runTypewriter, 450);
+          return;
+        }
+        setTimeout(runTypewriter, 32);
+      } else {
+        charIdx++;
+        typeTarget.textContent = currentPhrase.substring(0, charIdx);
+        if (charIdx === currentPhrase.length) {
+          isDeleting = true;
+          setTimeout(runTypewriter, 2000);
+          return;
+        }
+        setTimeout(runTypewriter, 65);
+      }
+    }
+    setTimeout(runTypewriter, 1800);
+
+    // 3. Staggered Scroll-Reveal for Cards & Timeline
+    const revealCards = document.querySelectorAll('section .rounded-2xl');
+    const revealObserver = new IntersectionObserver((entries, obs) => {
+      entries.forEach((entry, idx) => {
+        if (entry.isIntersecting) {
+          entry.target.style.transitionDelay = `${(idx % 3) * 90}ms`;
+          entry.target.classList.add('is-visible');
+          obs.unobserve(entry.target);
+          setTimeout(() => { entry.target.style.transitionDelay = '0ms'; }, 800);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    revealCards.forEach(card => {
+      card.classList.add('reveal');
+      revealObserver.observe(card);
+    });
+  </script>
+</body>
+</html>
