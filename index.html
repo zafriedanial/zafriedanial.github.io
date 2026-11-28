@@ -11,11 +11,19 @@
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
 
   <!-- Link Preview Card (LinkedIn / WhatsApp) -->
+<!-- Link Preview Card (LinkedIn / WhatsApp / X) -->
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://zafriedanial.github.io/" />
   <meta property="og:title" content="Muhammad Zafrie Danial | Cybersecurity Portfolio" />
-  <meta property="og:description" content="Cybersecurity graduate from UNITEN (CCNAv7 Merit). Explainable AI deepfake forensics, Laravel security systems, and network infrastructure." />
-  <meta property="og:image" content="https://zafriedanial.github.io/assets/images/portrait.jpg" />
+  <meta property="og:description" content="Cybersecurity graduate from UNITEN (CCNAv7 Merit). Explainable AI deepfake forensics, Laravel RBAC systems, and enterprise network segmentation." />
+  <meta property="og:image" content="https://zafriedanial.github.io/assets/images/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Muhammad Zafrie Danial | Cybersecurity Portfolio" />
+  <meta name="twitter:description" content="Cybersecurity graduate from UNITEN (CCNAv7 Merit). Explainable AI deepfake forensics, Laravel RBAC systems, and enterprise network segmentation." />
+  <meta name="twitter:image" content="https://zafriedanial.github.io/assets/images/og-image.png" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -218,6 +226,11 @@
             <a href="https://github.com/zafriedanial" target="_blank" rel="noopener"
                class="rounded-lg border border-slate-800 bg-surface px-4 py-2.5 text-sm font-medium text-slate-300 transition hover:border-slate-700 hover:text-white">
               GitHub &nearr;
+              <a href="https://www.linkedin.com/in/muhammad-zafrie-danial-bin-zamani" target="_blank" rel="noopener"
+   class="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-700 bg-surface px-5 py-3 text-sm font-medium text-slate-200 transition hover:border-sky-500/50 hover:text-white">
+  <span>LinkedIn</span>
+  <span class="text-slate-400">&#8599;</span>
+</a>
             </a>
           </div>
         </div>
@@ -675,6 +688,11 @@
               <span class="rounded border border-slate-700 bg-slate-800/80 px-2.5 py-1 font-mono text-[11px] text-slate-300">RBAC / MFA</span>
               <span class="rounded border border-slate-700 bg-slate-800/80 px-2.5 py-1 font-mono text-[11px] text-slate-300">OWASP Top 10</span>
             </div>
+            <button type="button" onclick="openArchModal('securecloud')"
+        class="mt-5 inline-flex items-center gap-2 rounded-lg border border-sky-500/30 bg-sky-500/10 px-3.5 py-2 font-mono text-xs font-medium text-sky-300 transition hover:border-sky-400 hover:bg-sky-500/20 hover:text-white">
+  <span>View Security Architecture</span>
+  <span>&rarr;</span>
+</button>
           </article>
 
           <!-- TechAssist System -->
@@ -696,6 +714,11 @@
               <span class="rounded border border-slate-700 bg-slate-800/80 px-2.5 py-1 font-mono text-[11px] text-slate-300">Inertia.js</span>
               <span class="rounded border border-slate-700 bg-slate-800/80 px-2.5 py-1 font-mono text-[11px] text-slate-300">Pinia</span>
             </div>
+            <button type="button" onclick="openArchModal('techassist')"
+        class="mt-5 inline-flex items-center gap-2 rounded-lg border border-sky-500/30 bg-sky-500/10 px-3.5 py-2 font-mono text-xs font-medium text-sky-300 transition hover:border-sky-400 hover:bg-sky-500/20 hover:text-white">
+  <span>View System Architecture</span>
+  <span>&rarr;</span>
+</button>
           </article>
 
           <!-- Web Penetration Testing (CTF) -->
@@ -818,6 +841,27 @@
             </a>
           </div>
         </div>
+        <!-- LinkedIn Profile -->
+<div class="flex items-center justify-between gap-4 rounded-2xl border border-slate-800 bg-surface p-4 sm:p-5">
+  <div class="flex items-center gap-4 min-w-0">
+    <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-sky-500/20 bg-sky-500/10 text-sky-400">
+      <svg class="h-5 w-5 fill-current" viewBox="0 0 24 24">
+        <path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C14.39 9.94 13.4 10.46 12.92 11.24V10.13H10.13V18.5H12.92V13.57C12.92 12.8 13.54 12.17 14.31 12.17A1.4 1.4 0 0 1 15.71 13.57V18.5H18.5M6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19A1.69 1.69 0 0 0 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56M8.27 18.5V10.13H5.5V18.5H8.27Z" />
+      </svg>
+    </div>
+    <div class="min-w-0">
+      <p class="text-xs text-slate-400">LinkedIn Profile</p>
+      <p class="mt-0.5 truncate text-sm font-bold text-white sm:text-base">linkedin.com/in/muhammad-zafrie-danial-bin-zamani</p>
+    </div>
+  </div>
+  <a href="https://www.linkedin.com/in/muhammad-zafrie-danial-bin-zamani" target="_blank" rel="noopener"
+     class="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-800/70 px-3.5 py-2 text-xs font-medium text-slate-200 transition hover:border-sky-500/50 hover:text-white">
+    <span>Open</span>
+    <svg class="h-3.5 w-3.5 text-slate-400" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
+    </svg>
+  </a>
+</div>
 
         <!-- Right Column: Faculty Advisor Card -->
         <div class="lg:col-span-6">
@@ -861,6 +905,102 @@
   </footer>
 
   <script>
+
+    const architectureData = {
+  securecloud: {
+    eyebrow: 'SECURITY ARCHITECTURE • CCSB5113',
+    title: 'SecureCloud Storage Platform',
+    context: 'Built with Laravel, PHP & MySQL (Team TED • UNITEN)',
+    badges: ['ISO/IEC 27001', 'NIST SP 800-53', 'OWASP Top 10', 'AES-256', 'TOTP MFA', 'RBAC'],
+    layers: [
+      {
+        heading: '1. Identity & Multi-Factor Authentication (IA)',
+        detail: 'Enforces Bcrypt salted password hashing paired with Time-based One-Time Password (TOTP) 2FA verification before issuing authenticated session tokens.'
+      },
+      {
+        heading: '2. Cryptographic Protection at Rest (SC)',
+        detail: 'Encrypts uploaded user payloads using AES-256 symmetric encryption prior to storage persistence, protecting sensitive files against direct disk or database exposure.'
+      },
+      {
+        heading: '3. Least-Privilege RBAC & Input Hardening (AC)',
+        detail: 'Implements Role-Based Access Control policies across owner, shared-viewer, and admin tiers alongside strict CSRF token validation and server-side MIME/file sanitization.'
+      },
+      {
+        heading: '4. Continuous Audit Telemetry (AU)',
+        detail: 'Records immutable security event logs for logins, failed MFA attempts, permission changes, and file downloads to support forensic traceability.'
+      }
+    ]
+  },
+  techassist: {
+    eyebrow: 'SYSTEM ARCHITECTURE • IT OPERATIONS',
+    title: 'TechAssist Asset & Ticketing System',
+    context: 'Built with Laravel, Vue.js, Inertia.js & Sanctum (DIC Resources)',
+    badges: ['Laravel Sanctum', 'Vue.js 3', 'Inertia.js', 'Pinia', 'Role Isolation', 'Asset Lifecycle'],
+    layers: [
+      {
+        heading: '1. Token & SPA Session Security',
+        detail: 'Uses Laravel Sanctum stateful cookie authentication with CSRF protection to isolate staff issue reporters from IT technician and administrator endpoints.'
+      },
+      {
+        heading: '2. Reactive Inertia.js & Pinia State Layer',
+        detail: 'Delivers single-page app responsiveness without exposing an unauthenticated public REST surface, synchronizing filter states and live ticket queues via Pinia.'
+      },
+      {
+        heading: '3. Asset-Linked Triage & Dispatch Pipeline',
+        detail: 'Binds fault reports directly to hardware inventory tags and tracks state transitions (Open → Assigned → In Progress → Resolved) to eliminate duplicate or lost tickets.'
+      },
+      {
+        heading: '4. Maintenance Audit Trail',
+        detail: 'Logs technician diagnostics, parts replaced, and resolution timestamps per hardware asset to inform preventive maintenance across departments.'
+      }
+    ]
+  }
+};
+
+const archModal = document.getElementById('arch-modal');
+
+function openArchModal(key) {
+  const data = architectureData[key];
+  if (!data || !archModal) return;
+
+  document.getElementById('arch-modal-eyebrow').textContent = data.eyebrow;
+  document.getElementById('arch-modal-title').textContent = data.title;
+  document.getElementById('arch-modal-context').textContent = data.context;
+
+  document.getElementById('arch-modal-badges').innerHTML = data.badges
+    .map(b => `<span class="rounded-md border border-sky-500/30 bg-sky-500/10 px-2.5 py-1 font-mono text-xs text-sky-300">${b}</span>`)
+    .join('');
+
+  document.getElementById('arch-modal-body').innerHTML = data.layers
+    .map(item => `
+      <div class="rounded-xl border border-slate-800 bg-[#070D19] p-4">
+        <h4 class="font-mono text-xs font-semibold text-white sm:text-sm">${item.heading}</h4>
+        <p class="mt-1.5 text-xs leading-relaxed text-slate-300 sm:text-sm">${item.detail}</p>
+      </div>
+    `)
+    .join('');
+
+  archModal.classList.remove('hidden');
+  archModal.classList.add('flex');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeArchModal() {
+  if (!archModal) return;
+  archModal.classList.add('hidden');
+  archModal.classList.remove('flex');
+  document.body.style.overflow = '';
+}
+
+archModal?.addEventListener('click', (e) => {
+  if (e.target === archModal) closeArchModal();
+});
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && archModal && !archModal.classList.contains('hidden')) {
+    closeArchModal();
+  }
+});
     // Mobile Menu Toggle
     const menuBtn = document.getElementById('menu-btn');
     const mobileMenu = document.getElementById('mobile-menu');
@@ -977,5 +1117,40 @@
       revealObserver.observe(card);
     });
   </script>
+  <!-- Security & System Architecture Modal -->
+<div id="arch-modal"
+     class="fixed inset-0 z-50 hidden items-center justify-center bg-[#040812]/80 p-4 backdrop-blur-sm"
+     role="dialog" aria-modal="true" aria-labelledby="arch-modal-title">
+  <div class="relative max-h-[88vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-slate-700/80 bg-[#0B1221] p-6 shadow-2xl sm:p-8">
+    <!-- Modal Header -->
+    <div class="flex items-start justify-between gap-4 border-b border-slate-800 pb-4">
+      <div>
+        <p id="arch-modal-eyebrow" class="font-mono text-xs font-semibold uppercase tracking-wider text-sky-400"></p>
+        <h3 id="arch-modal-title" class="mt-1 text-xl font-bold text-white sm:text-2xl"></h3>
+      </div>
+      <button type="button" onclick="closeArchModal()" aria-label="Close modal"
+              class="rounded-lg border border-slate-700/80 bg-slate-800/70 p-2 text-slate-400 transition hover:border-slate-600 hover:text-white">
+        <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Standards / Stack Pills -->
+    <div id="arch-modal-badges" class="mt-4 flex flex-wrap gap-2"></div>
+
+    <!-- Architecture Breakdown -->
+    <div id="arch-modal-body" class="mt-6 space-y-4"></div>
+
+    <!-- Modal Footer -->
+    <div class="mt-6 flex items-center justify-between border-t border-slate-800 pt-4">
+      <p id="arch-modal-context" class="font-mono text-xs text-slate-400"></p>
+      <button type="button" onclick="closeArchModal()"
+              class="rounded-lg border border-slate-700 bg-slate-800 px-4 py-2 text-xs font-medium text-slate-200 transition hover:border-sky-500/50 hover:text-white">
+        Close
+      </button>
+    </div>
+  </div>
+</div>
 </body>
 </html>
